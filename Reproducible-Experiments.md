@@ -1,10 +1,11 @@
 # Reproducible GraphBrew Experiments
 
 This guide documents the frozen study runner retained for exact artifact
-reproduction. New research should use `scripts/graphbrew_experiment.py` and
-the current roadmap rather than extending paper-specific matrices.
+reproduction. Use `scripts/graphbrew_experiment.py` rather than one-off
+runners; new research should follow the current roadmap instead of extending
+paper-specific matrices.
 
-Documents the frozen study matrix and the commands that regenerate its
+It covers the frozen matrix and the commands that regenerate its
 measurements, figures, tables, and manifests. Large graphs and artifacts live
 under `/media/Data/00_GraphDatasets/GraphBrew`, not repository-local
 `results/graphs/`.
@@ -184,8 +185,13 @@ experiments in the runner:
 HubSortDBG, HubClusterDBG, RabbitOrder (CSR), RabbitOrder (Boost),
 Gorder (`9:csr`, mapping-equivalent CSR implementation), RCM, GoGraph
 
+<<<<<<< HEAD
 **GraphBrew Variants (10):** Leiden, Rabbit, HubCluster, HRAB, TQR, HCache, Streaming,
 Rabbit-DBG, Rabbit-HubCluster, RCM
+=======
+**GraphBrew Variants (10):** Leiden, Rabbit, HubCluster, HRAB, HRAB-BFS,
+TQR, HCache, Streaming, Rabbit-DBG, Rabbit-HubCluster
+>>>>>>> 2b11415 (Bind ordering guidance to measured evidence)
 
 **Chained Orderings (5):** GB-Leiden→DBG, GB-Leiden→HubCluster,
 GB-HRAB→DBG, GB-Leiden→GoGraph, RabbitOrder→DBG
@@ -194,6 +200,28 @@ GB-HRAB→DBG, GB-Leiden→GoGraph, RabbitOrder→DBG
 
 BFS, PR (PageRank), PR-SpMV, SSSP, CC (Afforest), CC-SV, BC
 
+<<<<<<< HEAD
+=======
+### Recommendation proof contract
+
+A “when to use” row is publication-eligible only when it records:
+
+1. the exact ordered `-o` specification, not a development nickname;
+2. whether the objective is kernel-only ordering quality or end-to-end time;
+3. graph, kernel, labeling, thread, source/work, and reuse scope;
+4. mapping generation, validation, and CSR-application cost separately;
+5. both Rabbit CSR and Rabbit Boost when making a Rabbit comparison;
+6. a graph-level paired confidence interval for aggregate claims;
+7. a negative or inconclusive result when the interval crosses one; and
+8. a content hash of the raw result matrix.
+
+Pre-generated mappings are reused byte-for-byte across kernels. BFS, BC, and
+SSSP must report original source IDs; weighted SSSP also validates weight
+checksum, delta, and cross-ordering answer fingerprints. Documentation claims
+are regression-checked against the frozen matrices by
+`scripts/test/test_documented_recommendations.py`.
+
+>>>>>>> 2b11415 (Bind ordering guidance to measured evidence)
 ### Evaluation Graphs (11)
 
 | Graph | Vertices (M) | Edges (M) | Type |
@@ -563,7 +591,11 @@ evaluation** parallelised over per-(experiment, graph) jobs.
 
 ### 8.1 One-time UVA setup
 
+<<<<<<< HEAD
 UVA Research Computing's Slurm reference:
+=======
+UVA HPC Slurm reference:
+>>>>>>> 2b11415 (Bind ordering guidance to measured evidence)
 <https://www.rc.virginia.edu/userinfo/hpc/slurm/>
 
 ```bash
