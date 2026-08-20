@@ -1,9 +1,8 @@
 # Reproducible GraphBrew Experiments
 
-This guide documents the frozen study runner retained for exact artifact
-reproduction. Use `scripts/graphbrew_experiment.py` rather than one-off
-runners; new research should follow the current roadmap instead of extending
-paper-specific matrices.
+This guide documents the frozen evaluation runner retained for exact artifact
+reproduction. Use `scripts/graphbrew_experiment.py` rather than extending
+evaluation matrices with one-off runners.
 
 It covers the frozen matrix and the commands that regenerate its
 measurements, figures, tables, and manifests. Large graphs and artifacts live
@@ -101,7 +100,7 @@ e.g. `cit-Patents`, `soc-pokec`, `hollywood-2009`, `USA-road-d.USA`,
 <artifact-root>/vldb_runs/<name>/<algo>__<bench>.json
 <artifact-root>/vldb_paper/exp<N>_<name>/*.json
 <artifact-root>/INDEX.json
-results/data/graph_properties.json         # lib ML-feature cache (auto-managed)
+results/data/graph_properties.json         # sampled graph-property cache
 ```
 
 Use `python3 -m scripts.lib.analysis.results_index --build-index` to refresh
@@ -185,13 +184,8 @@ experiments in the runner:
 HubSortDBG, HubClusterDBG, RabbitOrder (CSR), RabbitOrder (Boost),
 Gorder (`9:csr`, mapping-equivalent CSR implementation), RCM, GoGraph
 
-<<<<<<< HEAD
-**GraphBrew Variants (10):** Leiden, Rabbit, HubCluster, HRAB, TQR, HCache, Streaming,
-Rabbit-DBG, Rabbit-HubCluster, RCM
-=======
 **GraphBrew Variants (10):** Leiden, Rabbit, HubCluster, HRAB, HRAB-BFS,
 TQR, HCache, Streaming, Rabbit-DBG, Rabbit-HubCluster
->>>>>>> 2b11415 (Bind ordering guidance to measured evidence)
 
 **Chained Orderings (5):** GB-Leiden→DBG, GB-Leiden→HubCluster,
 GB-HRAB→DBG, GB-Leiden→GoGraph, RabbitOrder→DBG
@@ -200,8 +194,6 @@ GB-HRAB→DBG, GB-Leiden→GoGraph, RabbitOrder→DBG
 
 BFS, PR (PageRank), PR-SpMV, SSSP, CC (Afforest), CC-SV, BC
 
-<<<<<<< HEAD
-=======
 ### Recommendation proof contract
 
 A “when to use” row is publication-eligible only when it records:
@@ -221,7 +213,6 @@ checksum, delta, and cross-ordering answer fingerprints. Documentation claims
 are regression-checked against the frozen matrices by
 `scripts/test/test_documented_recommendations.py`.
 
->>>>>>> 2b11415 (Bind ordering guidance to measured evidence)
 ### Evaluation Graphs (11)
 
 | Graph | Vertices (M) | Edges (M) | Type |
@@ -591,11 +582,7 @@ evaluation** parallelised over per-(experiment, graph) jobs.
 
 ### 8.1 One-time UVA setup
 
-<<<<<<< HEAD
-UVA Research Computing's Slurm reference:
-=======
 UVA HPC Slurm reference:
->>>>>>> 2b11415 (Bind ordering guidance to measured evidence)
 <https://www.rc.virginia.edu/userinfo/hpc/slurm/>
 
 ```bash
