@@ -7,9 +7,10 @@ python3 scripts/graphbrew_experiment.py --help
 ```
 
 Use the orchestrator for dependency management, graph preparation,
-reordering, benchmarking, cache simulation, offline model fitting,
-verification, and frozen-study reproduction. Do not add one-off runners or
-duplicate policy registries in experiment scripts.
+reordering, benchmarking, cache simulation, verification, and frozen-study
+reproduction. Retained offline-model commands are compatibility surfaces, not
+the validated runtime path. Do not add one-off runners or duplicate policy
+registries.
 
 ## Package layout
 
@@ -41,9 +42,8 @@ scripts/
 │   ├── analysis/                 downstream metrics and diagnostics
 │   └── tools/                    maintenance utilities
 ├── experiments/
-│   ├── adaptive/                 adaptive planning and dry-run manifests
-│   ├── vldb/                     frozen study runner and restartable stages
-│   ├── partition_cut/            separate partition research path
+│   ├── vldb/                     frozen evaluation runner and restartable stages
+│   ├── partition_cut/            separate partition evaluation path
 │   └── adaptive_ml/              retired legacy ablation entry points
 └── test/                         pytest regression suite
 ```
@@ -73,7 +73,7 @@ python3 scripts/graphbrew_experiment.py --target-graphs 50 --dry-run
 python3 scripts/graphbrew_experiment.py --test
 ```
 
-The frozen study is also launched through the orchestrator. Use
+The frozen evaluation is also launched through the orchestrator. Use
 `scripts/experiments/vldb/stages/` directly only when a long run must be
 restartable stage by stage.
 
@@ -83,7 +83,7 @@ restartable stage by stage.
 - Benchmark and cache subsets: `scripts/lib/core/experiment_policy.py`
 - GraphBrew config parsing/validation:
   `scripts/lib/pipeline/reorder_config.py`
-- Frozen study graph/algorithm/trial matrix:
+- Frozen evaluation graph/algorithm/trial matrix:
   `scripts/experiments/vldb/config.py`
 - Deployable adaptive portfolio: `scripts/lib/ml/portfolio.py`
 - Tier-0 features: `scripts/lib/ml/feature_schema.py` and the shared C++
@@ -107,12 +107,12 @@ C++ self-recording is explicit only:
 
 Do not let Python and C++ concurrently rewrite the same result file.
 
-## Adaptive evaluation
+## Offline model tooling
 
-Benchmark binaries load exported models and never train at runtime. Legacy
-non-nested LOGO evaluators fail closed. Generalization evidence must use nested
-leave-one-topology-out folds with fold-local portfolio selection, model
-fitting, and OOD calibration.
+Modules under `scripts/lib/ml/` and `scripts/experiments/adaptive_ml/` support
+historical model experiments and Python/C++ parity checks. The validated
+`allkernel-lowreuse-rule` does not require those artifacts and never trains at
+runtime.
 
 ## Testing
 
