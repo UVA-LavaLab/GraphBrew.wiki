@@ -307,11 +307,14 @@ Extra compose modifiers (anywhere after `compose:`):
 
 | Token | Effect |
 |-------|--------|
-| `gw<N>` | Gorder window size, only with `intra_gorder` (default 5); choose through a controlled comparison |
+| `gw<N>` | Gorder window size for relaxed local Gorder (default 5); choose through a controlled comparison |
 | `sgres<F>` | Super-graph modularity resolution γ (default 0.10) |
 | `cd_rabbit` / `cd_leiden` | Override the GraphBrewOrder community-detection backend after algorithm ID `12` |
 
 Legacy alias tokens `s1_*`, `s2_*`, `s3_*` are still accepted (older parity scripts depend on them).
+
+The rejected capacity-run and faithful-local-Gorder prototypes are test-only
+and intentionally have no public CLI tokens.
 
 Examples:
 - `-o 12:compose:sg_super_rabbit:comm_identity:intra_rcm` — equivalent to `12:hrab`
